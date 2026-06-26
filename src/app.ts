@@ -199,34 +199,34 @@ function renderBoard(): void {
 
 // Setup Column Drag & Drop Listeners
 Object.keys(columns).forEach(key => {
-  const status = key as ColumnStatus;
-  const listElement = columns[status];
-  const columnWrapper = listElement.parentElement!;
+    const status = key as ColumnStatus;
+    const listElement = columns[status];
+    const columnWrapper = listElement.parentElement!;
 
-  columnWrapper.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    columnWrapper.classList.add('drag-over');
-  });
+    columnWrapper.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        columnWrapper.classList.add('drag-over');
+    });
 
-  columnWrapper.addEventListener('dragleave', () => {
-    columnWrapper.classList.remove('drag-over');
-  });
+    columnWrapper.addEventListener('dragleave', () => {
+        columnWrapper.classList.remove('drag-over');
+    });
 
-  columnWrapper.addEventListener('drop', (e) => {
-    e.preventDefault();
-    columnWrapper.classList.remove('drag-over');
-    const taskIdStr = e.dataTransfer?.getData('text/plain');
-    if (taskIdStr) {
-      const id = parseInt(taskIdStr, 10);
-      board.updateTaskStatus(id, status);
-      renderBoard();
-    }
-  });
+    columnWrapper.addEventListener('drop', (e) => {
+        e.preventDefault();
+        columnWrapper.classList.remove('drag-over');
+        const taskIdStr = e.dataTransfer?.getData('text/plain');
+        if (taskIdStr) {
+            const id = parseInt(taskIdStr, 10);
+            board.updateTaskStatus(id, status);
+            renderBoard();
+        }
+    });
 });
 
 searchInput.addEventListener('input', () => {
-  currentSearchQuery = searchInput.value;
-  renderBoard();
+    currentSearchQuery = searchInput.value;
+    renderBoard();
 });
 
 // Seed Initial Mock Tasks

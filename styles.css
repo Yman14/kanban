@@ -101,7 +101,7 @@ body {
     flex-direction: column;
 }
 
-.column.drag-over {
+.column.drag-over, .column.drag-over .task-list:empty {
     border-color: var(--accent-blue);
     background-color: var(--bg-element);
 }
@@ -132,8 +132,29 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    min-height: 100px;
+    min-height: 200px;
 }
+
+.task-list:empty {
+    flex-grow: 0;
+    border: 3px dashed var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+.task-list:empty::after {
+    content: "Drop tasks here ▼";
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+.column.drag-over .task-list:empty::after {
+  color: var(--accent-blue);
+}
+
 
 .task-card {
     background-color: var(--bg-element);
