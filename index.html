@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="dist/app.js" type="module"></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Kanban</h1>
+        <div class="search-container">
+            <input type="text" id="board-search" placeholder="Search tasks by title...">
+        </div>
+        <form id="task-form" class="task-form">
+            <input type="text" id="task-title" placeholder="Title...">
+            <input type="text" id="task-description" placeholder="Description...">
+            <button type="submit">Add Task</button>
+        </form>
+    </header>
+
+    <main class="board-container">
+        <!-- todo -->
+        <div class="column" data-status="todo">
+            <div class="column-header">
+                <h2>To do</h2>
+                <span class="task-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="list-todo"></div>
+        </div>
+
+        <!-- IN PROGRESS COLUMN -->
+        <div class="column" data-status="in-progress">
+            <div class="column-header">
+                <h2>In Progress</h2>
+                <span class="task-count" id="count-in-progress">0</span>
+            </div>
+            <div class="task-list" id="list-in-progress"></div>
+        </div>
+
+        <!-- REVIEW COLUMN -->
+        <div class="column" data-status="review">
+            <div class="column-header">
+                <h2>Review</h2>
+                <span class="task-count" id="count-review">0</span>
+            </div>
+            <div class="task-list" id="list-review"></div>
+        </div>
+
+        <!-- DONE COLUMN -->
+        <div class="column" data-status="done">
+            <div class="column-header">
+                <h2>Done</h2>
+                <span class="task-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="list-done"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -3,7 +3,7 @@ node_modules/
 .pnpm-store/
 
 # Build and production outputs
-dist/
+# dist/
 build/
 out/
 *.tsbuildinfo
