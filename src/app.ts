@@ -7,7 +7,7 @@ interface Task {
 }
 
 class KanbanBoard {
-    private tasks:Task[];
+    private tasks:Task[] = [];
     private idCounter = 1;
 
     addTask(title: string, description: string): void{
@@ -17,8 +17,8 @@ class KanbanBoard {
             }
             const newTask:Task = {
                 id: this.idCounter++,
-                title: title,
-                description: description,
+                title: title.trim(),
+                description: description.trim(),
                 status: 'todo'
             }
             this.tasks.push(newTask);
@@ -34,5 +34,27 @@ class KanbanBoard {
 
     getAllTasks(): ReadonlyArray<Task> {
         return this.tasks
+    }
+
+    updateTaskStatus(id: number, newStatus: ColumnStatus): void{
+        const task = this.tasks.find(task => task.id === id);
+        if(!task){
+            throw new Error(`No task found with that id: ${id}`);
+        }
+        task.status = newStatus;
+    }
+
+    updateTaskDetails(id: number, updates: Partial<Task>): void{
+        const task = this.tasks.find(task => task.id === id);
+        if(!task){
+            throw new Error(`No task found with id: ${id}`);
+        }
+        if (updates.id) {
+            throw new Error("Cannot modify a task's unique ID");
+        }
+        Object.assign(task, updates);
+    }
+    deleteTask(id: number): void {
+        this.tasks = this.tasks.filter(task => task.id !== id);
     }
 }
