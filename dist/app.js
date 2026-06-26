@@ -98,7 +98,7 @@ taskForm.addEventListener('submit', (e) => {
     e.preventDefault();
     try {
         board.addTask(titleInput.value, descriptionInput.value);
-        taskForm.reset();
+        closeDrawer();
         renderBoard();
     }
     catch (err) {
@@ -185,12 +185,33 @@ searchInput.addEventListener('input', () => {
     currentSearchQuery = searchInput.value;
     renderBoard();
 });
-// Seed Initial Mock Tasks
+// Testing
 if (board.getAllTasks().length <= 0) {
     board.addTask("review", "testing for review.");
     board.addTask("done", "testing for done collumn.");
     board.addTask("testing description length", "The furthest distance in the world is not the distance between life and death, nor being far apart from each other. It is when I stand right in front of you, yet you don't know that I love you.");
 }
 renderBoard();
+// Add task panel
+const drawerOverlay = document.getElementById('task-drawer');
+const openDrawerBtn = document.getElementById('open-drawer-btn');
+const closeDrawerBtn = document.getElementById('close-drawer-btn');
+const cancelDrawerBtn = document.getElementById('cancel-drawer-btn');
+const textareaInput = document.getElementById('task-desc');
+openDrawerBtn.addEventListener('click', () => {
+    drawerOverlay.classList.add('open');
+    titleInput.focus();
+});
+function closeDrawer() {
+    drawerOverlay.classList.remove('open');
+    taskForm.reset();
+}
+closeDrawerBtn.addEventListener('click', closeDrawer);
+cancelDrawerBtn.addEventListener('click', closeDrawer);
+drawerOverlay.addEventListener('click', (e) => {
+    if (e.target === drawerOverlay) {
+        closeDrawer();
+    }
+});
 export {};
 //# sourceMappingURL=app.js.map

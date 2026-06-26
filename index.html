@@ -10,14 +10,17 @@
 <body>
     <header class="app-header">
         <h1>Kanban</h1>
-        <div class="search-container">
-            <input type="text" id="board-search" placeholder="Search tasks by title...">
+        <div class="header-action">
+            <div class="search-container">
+                <input type="text" id="board-search" placeholder="Search tasks by title...">
+            </div>
+            <button id="open-drawer-btn" class="btn-primary">+ New Task</button>
         </div>
-        <form id="task-form" class="task-form">
+        <!-- <form id="task-form" class="task-form">
             <input type="text" id="task-title" placeholder="Title..." required>
             <input type="text" id="task-description" placeholder="Description...">
             <button type="submit">Add Task</button>
-        </form>
+        </form> -->
     </header>
 
     <main class="board-container">
@@ -57,5 +60,30 @@
             <div class="task-list" id="list-done"></div>
         </div>
     </main>
+
+<!-- Side Drawer Panel Component -->
+<div id="task-drawer" class="drawer-overlay">
+    <div class="drawer-content">
+        <div class="drawer-header">
+            <h2>Create New Task</h2>
+            <button id="close-drawer-btn" class="btn-close">&times;</button>
+        </div>
+        <form id="task-form">
+            <div class="form-group">
+                <label for="task-title">Task Title</label>
+                <input type="text" id="task-title" placeholder="title..." required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="task-description">Description</label>
+                <textarea id="task-description" rows="6" placeholder="Details or context..."></textarea>
+            </div>
+            <div class="drawer-actions">
+                <button type="button" id="cancel-drawer-btn" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Create Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 </body>
 </html>

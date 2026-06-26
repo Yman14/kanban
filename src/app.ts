@@ -124,7 +124,7 @@ taskForm.addEventListener('submit', (e) => {
   e.preventDefault();
   try {
     board.addTask(titleInput.value, descriptionInput.value);
-    taskForm.reset();
+    closeDrawer();
     renderBoard();
   } catch (err) {
     alert((err as Error).message);
@@ -229,7 +229,7 @@ searchInput.addEventListener('input', () => {
     renderBoard();
 });
 
-// Seed Initial Mock Tasks
+// Testing
 if(board.getAllTasks().length <= 0){
     board.addTask("review", "testing for review.");
     board.addTask("done", "testing for done collumn.");
@@ -237,3 +237,29 @@ if(board.getAllTasks().length <= 0){
 
 }
 renderBoard();
+
+
+// Add task panel
+const drawerOverlay = document.getElementById('task-drawer') as HTMLDivElement;
+const openDrawerBtn = document.getElementById('open-drawer-btn') as HTMLButtonElement;
+const closeDrawerBtn = document.getElementById('close-drawer-btn') as HTMLButtonElement;
+const cancelDrawerBtn = document.getElementById('cancel-drawer-btn') as HTMLButtonElement;
+const textareaInput = document.getElementById('task-desc') as HTMLTextAreaElement;
+
+openDrawerBtn.addEventListener('click', () => {
+    drawerOverlay.classList.add('open');
+    titleInput.focus();
+});
+
+function closeDrawer():void {
+    drawerOverlay.classList.remove('open');
+    taskForm.reset();
+}
+closeDrawerBtn.addEventListener('click', closeDrawer);
+cancelDrawerBtn.addEventListener('click', closeDrawer);
+
+drawerOverlay.addEventListener('click', (e) => {
+    if(e.target === drawerOverlay) {
+        closeDrawer();
+    }
+});
